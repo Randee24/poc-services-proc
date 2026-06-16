@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<sub-flow name="poc-salesforce-sys-post-accounts-subflow" doc:id="9a1b3733-ce81-4561-8303-4fc60de9db53" >
+		<logger level="INFO" doc:name="[BEFORE] - [POST /accounts]" doc:id="34de5cb2-af33-4241-b600-5baa8f8ae9ca" message="[BEFORE] - [POST /accounts] - [#[correlationId]] - [#[payload]]"/>
+		<http:request doc:name="POST /accounts" doc:id="f5862408-72f9-47d0-9167-39940c12f75e" config-ref="HTTP_Request_config_POC_Salesforce_System" method="POST" path="${poc-salesforce-sys.http.endpoints.accounts.create}"/>
+		<logger level="INFO" doc:name="[AFTER] - [POST /accounts]" doc:id="e550a62e-3c9d-4a46-9b10-33823114c832" message="[AFTER] - [POST /accounts] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="poc-salesforce-sys-post-opportunities-subflow" doc:id="6e39ecae-d823-4caf-8f34-d07be8cd60cc" >
+		<logger level="INFO" doc:name="[BEFORE] - [POST /opportunities]" doc:id="008502e8-2c85-4185-b0d4-77750688480e" message="[BEFORE] - [POST /opportunities] - [#[correlationId]] - [#[payload]]" />
+		<http:request doc:name="POST /opportunities" doc:id="d4314573-beaf-440b-b476-1c8f8277b946" config-ref="HTTP_Request_config_POC_Salesforce_System" method="POST" path="${poc-salesforce-sys.http.endpoints.opportunities.create}" />
+		<logger level="INFO" doc:name="[AFTER] - [POST /opportunities]" doc:id="b8c32539-f93b-4e33-b315-3288af88382d" message="[AFTER] - [POST /opportunities] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="poc-salesforce-sys-patch-opportunities-subflow" doc:id="3108cd40-b52f-4150-a88a-72873eff799a" >
+		<logger level="INFO" doc:name="[BEFORE] - [PATCH /opportunities/{opportunityId}]" doc:id="46216762-2ea3-4aa7-a56d-467fdb219b03" message="[BEFORE] - [PATCH /opportunities/{opportunityId}] - [#[correlationId]] - [#[vars.opportunityId]] - [#[payload]]" />
+		<http:request doc:name="PATCH /opportunities/{opportunityId}" doc:id="961fd5c6-2bc3-43b4-a6c0-b75119347b5a" config-ref="HTTP_Request_config_POC_Salesforce_System" method="PATCH" path="${poc-salesforce-sys.http.endpoints.opportunities.update}" >
+			<http:uri-params ><![CDATA[#[output application/java
+---
+{
+	"opportunityId" : vars.opportunityId
+}]]]></http:uri-params>
+		</http:request>
+		<logger level="INFO" doc:name="[AFTER] - [PATCH /opportunities/{opportunityId}]" doc:id="a30f9247-e726-47e7-a790-0cd7a6a04823" message="[AFTER] - [PATCH /opportunities/{opportunityId}] - [#[correlationId]] - [#[vars.opportunityId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="poc-salesforce-sys-get-opportunities-subflow" doc:id="2d21b4a4-8b70-4962-8640-fe16fb6119b3" >
+		<logger level="INFO" doc:name="[BEFORE] - [GET /opportunities]" doc:id="83dcfd78-f8b3-493d-baaa-19cd26061c10" message="[BEFORE] - [GET /opportunities] - [#[correlationId]] - [#[payload]]" />
+		<http:request doc:name="GET /opportunities" doc:id="39cda350-fd6b-485d-b7a5-1aed82721d38" config-ref="HTTP_Request_config_POC_Salesforce_System" path="${poc-salesforce-sys.http.endpoints.opportunities.fetch}" >
+			<http:query-params ><![CDATA[#[output application/json
+---
+{
+	"envelopeId" : payload.envelopeId
+}]]]></http:query-params>
+		</http:request>
+		<logger level="INFO" doc:name="[AFTER] - [GET /opportunities]" doc:id="384bbcad-a3a3-4cb6-b4a1-bfa49aa2c2ce" message="[AFTER] - [GET /opportunities] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

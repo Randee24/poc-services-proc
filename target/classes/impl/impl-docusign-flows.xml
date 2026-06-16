@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="impl-docusign-docusign-callback-process-subflow" doc:id="bd1ee7bd-5831-4290-9570-55eb1a19dfc6" >
+		<logger level="INFO" doc:name="[START] - [Impl Docusign After Sent Process]" doc:id="64af681a-a4c8-4047-a502-843bccc9a350" message="[START] - [Impl Docusign After Sent Process] - [#[correlationId]] - [#[payload]]"/>
+		<flow-ref doc:name="poc-salesforce-sys-get-opportunities-subflow" doc:id="5cc10cf9-86b9-4cf8-9166-ff5e32e32819" name="poc-salesforce-sys-get-opportunities-subflow" target="opportunity"/>
+		<ee:transform doc:name="vars opportunityId and JSON Payload" doc:id="de8c3624-6b65-44f1-be97-470d4d1cff00" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"stage": if(payload.envelopeStatus == "completed") "Closed" else "Negotiation/Review"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="opportunityId" ><![CDATA[%dw 2.0
+output application/json
+---
+vars.opportunity.data.Id default ""]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<flow-ref doc:name="poc-salesforce-sys-patch-opportunities-subflow" doc:id="f3a0d279-7776-41ea-a0d0-4d07cff4a699" name="poc-salesforce-sys-patch-opportunities-subflow"/>
+		<logger level="INFO" doc:name="[END] - [Impl Docusign After Sent Process]" doc:id="77058204-550c-4fdf-9167-32f1941bdaae" message="[END] - [Impl Docusign After Sent Process] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="poc-services-proc-test-suite.xml" />
+	<munit:test name="poc-services-proc-patch-opp-test" doc:id="126b2456-0c32-41cf-816c-7f93810cbda8" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when PATCH /opportunities/{opportunityId}" doc:id="36592eba-d425-4c4d-b746-fc00931a9396" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="PATCH /opportunities/{opportunityId}" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="961fd5c6-2bc3-43b4-a6c0-b75119347b5a" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;readUrl('classpath://positive/opportunity/patch-response-payload.dwl')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="fe95503c-d6a4-418b-a6d2-858fbff4da3f" >
+				<munit:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;readUrl('classpath://positive/opportunity/patch-request-payload.dwl')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	uriParameters:{&#10;		opportunityId: "1234"&#10;	},&#10;	correlationId: "12345678"&#10;	&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to patch:\opportunities\(opportunityId):application\json:poc-services-proc-config" doc:id="dd7a5b3d-cf2c-4006-877a-c412cd18cab8" name="patch:\opportunities\(opportunityId):application\json:poc-services-proc-config"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:verify-call doc:name="Verify call END Implementation Logger" doc:id="afce57b5-3cd0-47de-a74d-f27f68694871" processor="logger" atLeast="1">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="[END] - [Implementation PATCH Opportunities]" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="1022e484-cfdd-4440-a24b-5f95600f9504" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="poc-services-proc-post-opp-test" doc:id="9a53885e-3d16-4a75-9742-3a41d0ac3d36" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when POST /opportunities" doc:id="c60eeacb-9996-421d-8288-c6b13fc0b1c7" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="POST /opportunities" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d4314573-beaf-440b-b476-1c8f8277b946" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;readUrl('classpath://positive/opportunity/post-response-payload.dwl')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="4bb3d813-1fa8-486a-80b9-1e7f160bf085" >
+				<munit:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;readUrl('classpath://positive/opportunity/post-request-payload.dwl')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	correlationId: "12345678"&#10;	&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="post:\opportunities:application\json:poc-services-proc-config" doc:id="12bfe857-3e42-4f56-ad6c-7e876914f6ae" name="post:\opportunities:application\json:poc-services-proc-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:verify-call doc:name="Verify call END Implementation Logger" doc:id="f17fb76c-e558-48fb-8d16-fb36194f82c4" processor="logger" atLeast="1" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="[END] - [Implementation POST Opportunities]" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="3c7203ed-ebda-4f8a-a1ff-a5e8cf7e201b" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="poc-services-proc-post-account-test" doc:id="1b818adf-2e2b-4b76-8459-17b087091da2" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when POST /account" doc:id="0c606245-8a09-427c-84e4-190fdbde8fc3" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="POST /accounts" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="f5862408-72f9-47d0-9167-39940c12f75e" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;readUrl('classpath://positive/account/post-response-payload.dwl')]" mediaType="application/json" encoding="UTF-8" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="6d0a94f5-eba6-40b5-b584-b48554e48cf9" >
+				<munit:payload value="#[%dw 2.0&#10;output application/json&#10;---&#10;readUrl('classpath://positive/account/post-request-payload.dwl')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value='#[%dw 2.0&#10;output application/json&#10;---&#10;{&#10;	correlationId: "12345678"&#10;	&#10;}]' encoding="UTF-8" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="post:\accounts:application\json:poc-services-proc-config" doc:id="47cbca7b-a886-442e-92d2-90d28e91ec39" name="post:\accounts:application\json:poc-services-proc-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:verify-call doc:name="Verify call END Implementation Logger" doc:id="c08139dd-67dd-4ff7-b003-b5d0cdf01db7" processor="logger" atLeast="1" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="[END] - [Implementation POST Account]" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="8ed1e268-8983-455d-bce5-ff935441893e" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+
+</mule>

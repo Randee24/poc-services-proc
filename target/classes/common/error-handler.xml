@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:vm="http://www.mulesoft.org/schema/mule/vm" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/vm http://www.mulesoft.org/schema/mule/vm/current/mule-vm.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	
+	<error-handler name="global-error-handler" doc:id="3241c4b8-0b8e-4a67-9082-a355ac322bef" >
+		<on-error-propagate type="HTTP:BAD_REQUEST">
+
+        <logger level="ERROR" message="Validation error" doc:name="Validation error" />
+			<ee:transform doc:name="Error Payload" doc:id="fbc37663-9477-4fd1-b218-9ae3c4f406cd" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: false,
+	errorDescription: error.description,
+	errorType: error.errorType
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+
+    </on-error-propagate>
+		<on-error-propagate type="CONNECTIVITY:* HTTP:SERVER_ERROR HTTP:TOO_MANY_REQUESTS">
+
+        <logger level="ERROR" message="Connectivity Error" doc:name="Connectivity Error" />
+			<ee:transform doc:name="Error Payload" doc:id="f124cacb-8d3d-4b09-aede-d480267e70b8" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: false,
+	errorDescription: error.description,
+	errorType: error.errorType
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+
+    </on-error-propagate>
+		<on-error-propagate enableNotifications="true" logException="true" type="HTTP:UNAUTHORIZED">
+
+        <logger level="ERROR" message="Unauthorized Error" doc:name="Unauthorized Error" />
+			<ee:transform doc:name="Error Payload" doc:id="3de8fc11-c961-4e53-9259-8e41a5d879b0" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: false,
+	errorDescription: error.description,
+	errorType: error.errorType
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+
+    </on-error-propagate>
+		<on-error-propagate type="ANY">
+
+        <logger level="ERROR" message="Unexpected system error" doc:name="Unexpected system error" />
+			<ee:transform doc:name="Error Payload" doc:id="7660a2d6-82e1-4c78-8217-fa212e15ff04" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: false,
+	errorDescription: error.description,
+	errorType: error.errorType
+}]]></ee:set-payload>
+				</ee:message>
+			</ee:transform>
+
+    </on-error-propagate>
+	</error-handler>
+
+	
+	</mule>

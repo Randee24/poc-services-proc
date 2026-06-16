@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<sub-flow name="impl-accounts-create-subflow" doc:id="ca81d927-1aa8-4f7a-933e-783961dd224c" >
+		<logger level="INFO" doc:name="[START] - [Implementation POST Account]" doc:id="a7a153ba-bfc1-44e4-8cbd-a16a3d7417cc" message="[START] - [Implementation POST Account] - [#[correlationId]] - [#[payload]]"/>
+		<flow-ref doc:name="poc-salesforce-sys-post-accounts-subflow" doc:id="001f4c55-d4ad-491d-b8dd-ad321addb4f6" name="poc-salesforce-sys-post-accounts-subflow"/>
+		<logger level="INFO" doc:name="[END] - [Implementation POST Account]" doc:id="8ed1e268-8983-455d-bce5-ff935441893e" message="[END] - [Implementation POST Account] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>

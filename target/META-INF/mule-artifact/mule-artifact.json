@@ -1,0 +1,48 @@
+{
+  "configs": [
+    "impl/impl-docusign-flows.xml",
+    "systems/poc-salesforce-sys-flows.xml",
+    "impl/impl-accounts-flows.xml",
+    "poc-services-proc.xml",
+    "common/global.xml",
+    "common/error-handler.xml",
+    "impl/impl-opportunities-flows.xml"
+  ],
+  "secureProperties": [],
+  "supportedJavaVersions": [],
+  "redeploymentEnabled": true,
+  "name": "com.mycompany:poc-services-proc:1.0.7-SNAPSHOT",
+  "minMuleVersion": "4.10.0",
+  "requiredProduct": "MULE_EE",
+  "classLoaderModelLoaderDescriptor": {
+    "id": "mule",
+    "attributes": {
+      "exportedPackages": [],
+      "exportedResources": [
+        "log4j2.xml",
+        "impl/impl-docusign-flows.xml",
+        "impl/impl-accounts-flows.xml",
+        "impl/impl-opportunities-flows.xml",
+        "poc-services-proc.xml",
+        "config/global-config.yaml",
+        "config/PROD-config.yaml",
+        "config/DEV-config.yaml",
+        "config/UAT-config.yaml",
+        "application-types.xml",
+        "common/global.xml",
+        "common/error-handler.xml",
+        "secure/config/DEV-secure-config.yaml",
+        "secure/config/PROD-secure-config.yaml",
+        "secure/config/UAT-secure-config.yaml",
+        "systems/poc-salesforce-sys-flows.xml"
+      ]
+    }
+  },
+  "bundleDescriptorLoader": {
+    "id": "mule",
+    "attributes": {}
+  },
+  "javaSpecificationVersions": [
+    "17"
+  ]
+}

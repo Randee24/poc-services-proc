@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<sub-flow name="impl-opportunities-create-subflow" doc:id="ad9e932b-4f28-4f7b-b624-4fed70697055" >
+		<logger level="INFO" doc:name="[START] - [Implementation POST Opportunities]" doc:id="62380ed5-2129-4e33-be7b-dbc79f1c00dd" message="[START] - [Implementation POST Opportunities] - [#[correlationId]] - [#[payload]]" />
+		<flow-ref doc:name="poc-salesforce-sys-post-opportunities-subflow" doc:id="84737f46-a81a-4434-a19d-28ad47a5b1e0" name="poc-salesforce-sys-post-opportunities-subflow" />
+		<logger level="INFO" doc:name="[END] - [Implementation POST Opportunities]" doc:id="3c7203ed-ebda-4f8a-a1ff-a5e8cf7e201b" message="[END] - [Implementation POST Opportunities] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+	<sub-flow name="impl-opportunities-update-subflow" doc:id="00539ce6-5f9c-42ce-b38d-19e117b117fa" >
+		<logger level="INFO" doc:name="[START] - [Implementation PATCH Opportunities]" doc:id="7150959f-b5a3-40ee-9ce2-a7276f2663a3" message="[START] - [Implementation PATCH Opportunities] - [#[correlationId]] - [#[payload]]" />
+		<flow-ref doc:name="poc-salesforce-sys-patch-opportunities-subflow" doc:id="4d023af5-7002-4c9d-ad94-59912f3c3556" name="poc-salesforce-sys-patch-opportunities-subflow" />
+		<logger level="INFO" doc:name="[END] - [Implementation PATCH Opportunities]" doc:id="1022e484-cfdd-4440-a24b-5f95600f9504" message="[END] - [Implementation PATCH Opportunities] - [#[correlationId]] - [#[payload]]" />
+	</sub-flow>
+</mule>
